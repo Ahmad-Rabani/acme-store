@@ -19,8 +19,8 @@ export default function HeaderDropdownButton({
         {label}
         <ChevronDown
           aria-hidden="true"
-          className={`size-[1em] shrink-0 transition-transform duration-300 ease-out ${
-            isArrowRotated ? "-rotate-90" : ""
+          className={`size-[1em] shrink-0 transition-transform duration-150 ${
+            isArrowRotated ? "-rotate-90" : "rotate-0"
           }`}
         />
       </button>

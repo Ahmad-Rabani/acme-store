@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowUpRight,
@@ -124,14 +124,12 @@ function PreviewTile({ to, thumbnail, name, meta }) {
   return (
     <Link
       to={to}
-      className="group/tile flex flex-col overflow-hidden rounded-[0.35em] border border-current/10 bg-background/40 transition-all duration-300 hover:-translate-y-[2px] hover:border-current/25 hover:shadow-[0_12px_28px_-18px_rgba(0,0,0,0.45)]"
+      className="group/tile flex flex-col overflow-hidden rounded-[0.35em] border border-current/10 bg-background/40 transition-colors duration-150 hover:border-current/25"
     >
       <div
-        className="aspect-square bg-[color-mix(in_srgb,var(--cream-white)_80%,transparent)] bg-contain bg-center bg-no-repeat transition-transform duration-500 ease-out group-hover/tile:scale-[1.04]"
+        className="aspect-square bg-[color-mix(in_srgb,var(--cream-white)_80%,transparent)] bg-contain bg-center bg-no-repeat"
         style={
-          thumbnail
-            ? { backgroundImage: `url("${thumbnail}")` }
-            : undefined
+          thumbnail ? { backgroundImage: `url("${thumbnail}")` } : undefined
         }
       />
       <div className="flex flex-col gap-[0.2em] px-[0.55em] py-[0.45em]">
@@ -150,10 +148,10 @@ function TagChip({ to, label, count, thumbnail }) {
   return (
     <Link
       to={to}
-      className="group/chip inline-flex max-w-full items-center gap-[0.45em] rounded-full border border-current/12 bg-background/50 py-[0.28em] pr-[0.75em] pl-[0.28em] transition-all duration-300 hover:border-current/30 hover:bg-header-foreground hover:text-header-background"
+      className="group/chip inline-flex max-w-full items-center gap-[0.45em] rounded-full border border-current/12 bg-background/50 py-[0.28em] pr-[0.75em] pl-[0.28em] transition-colors duration-150 hover:border-current/30 hover:bg-header-foreground hover:text-header-background"
     >
       <span
-        className="size-[1.7em] shrink-0 rounded-full border border-current/10 bg-contain bg-center bg-no-repeat transition-transform duration-300 group-hover/chip:scale-105"
+        className="size-[1.7em] shrink-0 rounded-full border border-current/10 bg-contain bg-center bg-no-repeat"
         style={
           thumbnail
             ? {
@@ -187,11 +185,12 @@ export default function HeaderDropdown({
   onPanelLeave,
 }) {
   const [activeItemKey, setActiveItemKey] = useState(null);
-  const [panelKey, setPanelKey] = useState(0);
   const menu = menus[id];
+  if (!menu) return null;
+
   const isOpen = (hoveredMenuId ?? pinnedMenuId) === id;
-  const currentItemKey = activeItemKey ?? menu?.items[0]?.id;
-  const currentItem = menu?.items.find((item) => item.id === currentItemKey);
+  const currentItemKey = activeItemKey ?? menu.items[0]?.id;
+  const currentItem = menu.items.find((item) => item.id === currentItemKey);
   const ActiveIcon = currentItem?.Icon;
   const categoryTags =
     id === "category" && currentItem ? getTagsByCategory(currentItemKey) : null;
@@ -211,23 +210,11 @@ export default function HeaderDropdown({
         : getFeaturedPreviews(8)
       : [];
 
-  useEffect(() => {
-    if (!isOpen || !menu) return;
-    setPanelKey((value) => value + 1);
-  }, [currentItemKey, isOpen, menu]);
-
-  if (!menu) return null;
+  if (!isOpen) return null;
 
   return (
     <div
-      className={twMerge(
-        "absolute inset-x-0 top-full z-40 origin-top px-[0.8em] pt-[0.45em]",
-        "transition-[opacity,transform,display] transition-discrete duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        "starting:translate-y-[-6px] starting:opacity-0 starting:scale-[0.985]",
-        isOpen
-          ? "translate-y-0 scale-100 opacity-100"
-          : "pointer-events-none hidden translate-y-[-6px] scale-[0.985] opacity-0",
-      )}
+      className="absolute inset-x-0 top-full z-40 px-[0.8em] pt-[0.45em]"
       onMouseEnter={onPanelEnter}
       onMouseLeave={onPanelLeave}
     >
@@ -250,15 +237,15 @@ export default function HeaderDropdown({
                       onFocus={() => setActiveItemKey(itemKey)}
                       onClick={() => setActiveItemKey(itemKey)}
                       className={twMerge(
-                        "group/item flex w-full items-center gap-[0.7em] rounded-[0.4em] px-[0.65em] py-[0.55em] text-left uppercase tracking-[0.06em] transition-all duration-300",
+                        "flex w-full items-center gap-[0.7em] rounded-[0.4em] px-[0.65em] py-[0.55em] text-left uppercase tracking-[0.06em] transition-colors duration-150",
                         isActive
-                          ? "bg-header-foreground text-header-background shadow-[0_10px_24px_-16px_rgba(0,0,0,0.55)]"
+                          ? "bg-header-foreground text-header-background"
                           : "hover:bg-current/8",
                       )}
                     >
                       <span
                         className={twMerge(
-                          "flex size-[2.1em] shrink-0 items-center justify-center overflow-hidden rounded-[0.35em] border transition-colors duration-300",
+                          "flex size-[2.1em] shrink-0 items-center justify-center overflow-hidden rounded-[0.35em] border",
                           isActive
                             ? "border-header-background/20 bg-header-background/15"
                             : "border-current/10 bg-background/55",
@@ -304,7 +291,7 @@ export default function HeaderDropdown({
             {menu.cta ? (
               <Link
                 to={menu.cta.to}
-                className="inline-flex items-center gap-[0.45em] border-t border-current/10 px-[1em] py-[0.85em] text-[0.58em] font-medium tracking-[0.1em] uppercase text-current/70 transition-colors duration-300 hover:text-current"
+                className="inline-flex items-center gap-[0.45em] border-t border-current/10 px-[1em] py-[0.85em] text-[0.58em] font-medium tracking-[0.1em] uppercase text-current/70 hover:text-current"
               >
                 {menu.cta.name}
                 <ArrowUpRight size="1em" className="shrink-0" />
@@ -312,23 +299,7 @@ export default function HeaderDropdown({
             ) : null}
           </div>
 
-          <div
-            key={panelKey}
-            className="dropdown-panel flex min-h-0 flex-col"
-          >
-            <style>{`
-              @keyframes dropdownPanelIn {
-                from { opacity: 0; transform: translateY(8px); }
-                to { opacity: 1; transform: translateY(0); }
-              }
-              .dropdown-panel {
-                animation: dropdownPanelIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-              }
-              @media (prefers-reduced-motion: reduce) {
-                .dropdown-panel { animation: none !important; }
-              }
-            `}</style>
-
+          <div className="flex min-h-0 flex-col">
             <div className="flex items-center justify-between gap-[1em] border-b border-current/10 px-[1em] py-[0.75em]">
               <div className="flex min-w-0 items-center gap-[0.7em]">
                 {currentItem?.icon ? (
@@ -355,7 +326,7 @@ export default function HeaderDropdown({
                       : (currentItem.to ??
                         `${menu.basePath}/${currentItemKey}`)
                   }
-                  className="inline-flex shrink-0 items-center gap-[0.35em] rounded-full bg-header-foreground px-[0.85em] py-[0.35em] text-[0.55em] font-medium tracking-[0.1em] uppercase text-header-background transition-transform duration-300 hover:scale-[1.03]"
+                  className="inline-flex shrink-0 items-center gap-[0.35em] rounded-full bg-header-foreground px-[0.85em] py-[0.35em] text-[0.55em] font-medium tracking-[0.1em] uppercase text-header-background"
                 >
                   View all
                   <ArrowUpRight className="size-[1em]" />
@@ -377,7 +348,7 @@ export default function HeaderDropdown({
                         <img
                           src={currentItem.icon}
                           alt=""
-                          className="size-[2em] rounded-[0.3em] bg-cream-white/15 object-contain p-[0.25em] backdrop-blur-sm"
+                          className="size-[2em] rounded-[0.3em] bg-cream-white/15 object-contain p-[0.25em]"
                         />
                         <div>
                           <p className="text-[0.7em] font-medium tracking-[0.14em] uppercase">
@@ -392,7 +363,7 @@ export default function HeaderDropdown({
                   </div>
 
                   {categoryPreviews.length > 0 ? (
-                    <div className="grid grid-cols-3 gap-[0.55em] sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3">
+                    <div className="grid grid-cols-3 gap-[0.55em]">
                       {categoryPreviews.map((preview) => (
                         <PreviewTile
                           key={preview.id}
@@ -438,7 +409,7 @@ export default function HeaderDropdown({
                 </div>
               ) : id === "discover" && currentItem ? (
                 <div className="flex flex-col gap-[0.9em]">
-                  <p className="max-w-[42ch] text-[0.72em] leading-relaxed text-current/60 normal-case tracking-[0.02em]">
+                  <p className="max-w-[42ch] text-[0.72em] leading-relaxed tracking-[0.02em] text-current/60 normal-case">
                     {currentItem.description}. Browse curated products with
                     photos so you can jump straight into shopping.
                   </p>

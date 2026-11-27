@@ -5,7 +5,7 @@ import { Link } from "react-router";
 export default function Hero() {
   return (
     <section
-      className="hero-section relative isolate flex h-[calc(100dvh-(2vw+80px))] min-h-[420px] flex-row justify-end overflow-hidden"
+      className="hero-section relative isolate flex h-[calc(100dvh-(2vw+80px))] min-h-[480px] flex-row justify-end overflow-hidden"
       style={{
         ["--hero-image"]:
           'url("/assets/backdrops/pexels-shvetsa-3962292.jpg")',
@@ -74,8 +74,8 @@ export default function Hero() {
         <RotatorReel />
       </div>
 
-      <div className="relative z-[3] flex h-full w-[min(40vw,520px)] shrink-0 max-md:w-full max-md:bg-[color-mix(in_srgb,var(--cream-white)_90%,transparent)] max-md:backdrop-blur-md">
-        <div className="flex h-full w-full flex-col justify-between px-[clamp(24px,3vw,48px)] py-[clamp(28px,4vw,56px)] text-secondary">
+      <div className="relative z-[3] flex h-full w-[min(40vw,520px)] shrink-0 max-md:w-full max-md:bg-[color-mix(in_srgb,var(--cream-white)_92%,transparent)] max-md:backdrop-blur-md">
+        <div className="flex h-full w-full flex-col justify-between gap-[18px] px-[clamp(24px,3vw,48px)] pt-[clamp(28px,4vw,56px)] pb-[clamp(24px,3.5vw,40px)] text-secondary">
           <div className="flex flex-col gap-[clamp(18px,2.2vw,36px)] pt-[min(2vw,24px)]">
             <p className="hero-reveal hero-reveal-1 font-Poppins text-[min(2.2vw,12px)] font-medium tracking-[0.22em] text-secondary/65">
               <span className="inline-block border-b border-secondary/25 pb-[0.4em]">
@@ -106,17 +106,17 @@ export default function Hero() {
 
           <Link
             to="/products"
-            className="hero-reveal hero-reveal-4 group relative mt-[clamp(16px,1.5vw,24px)] flex h-[52px] w-full items-center justify-between overflow-hidden bg-primary px-[18px] text-secondary transition-[border-radius,transform,box-shadow] duration-500 ease-out hover:rounded-full hover:shadow-[0_16px_40px_-18px_rgba(0,0,0,0.45)] active:scale-[0.985]"
+            className="hero-reveal hero-reveal-4 group relative inline-flex h-[54px] w-full shrink-0 items-center justify-center gap-[14px] overflow-hidden bg-primary px-[22px] text-secondary transition-[border-radius,transform,box-shadow] duration-500 ease-out hover:rounded-full hover:shadow-[0_16px_40px_-18px_rgba(0,0,0,0.45)] active:scale-[0.985]"
           >
-            <span className="relative h-[1.15em] overflow-hidden font-Poppins text-[clamp(15px,1.5vw,20px)] font-medium tracking-[0.14em]">
-              <span className="block transition-transform duration-500 ease-out group-hover:-translate-y-full">
+            <span className="relative flex h-[1.2em] items-center overflow-hidden font-Poppins text-[clamp(15px,1.5vw,20px)] font-medium tracking-[0.16em]">
+              <span className="block leading-none transition-transform duration-500 ease-out group-hover:-translate-y-[120%]">
                 SHOP NOW
               </span>
-              <span className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0">
+              <span className="absolute inset-0 flex items-center justify-center translate-y-[120%] leading-none transition-transform duration-500 ease-out group-hover:translate-y-0">
                 SHOP NOW
               </span>
             </span>
-            <span className="inline-flex size-[34px] items-center justify-center rounded-full border border-secondary/20 bg-secondary text-primary transition-transform duration-500 ease-out group-hover:rotate-45 group-hover:scale-105">
+            <span className="inline-flex size-[34px] shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-transform duration-500 ease-out group-hover:rotate-45 group-hover:scale-105">
               <ArrowUpRight className="size-[17px]" strokeWidth={1.75} />
             </span>
             <span

@@ -26,14 +26,14 @@ const loop = [2, 4, 3, 1];
 // Slot 0 is the visible spot (bottom-left of the screen).
 // The other three are off-screen.
 const slots = [
-  { x: "0vw", y: "0vh" }, // slot 0: visible
-  { x: "0vw", y: "100vh" }, // slot 1: below the screen
-  { x: "-100vw", y: "100vh" }, // slot 2: below-left
-  { x: "-100vw", y: "0vh" }, // slot 3: left of the screen
+  { x: "0vw", y: "0vh" },
+  { x: "0vw", y: "100vh" },
+  { x: "-100vw", y: "100vh" },
+  { x: "-100vw", y: "0vh" },
 ];
 
-const STEP_MS = 7000; // time between moves
-const MOVE_MS = 700; // how long each slide takes
+const STEP_MS = 7000;
+const MOVE_MS = 700;
 
 export default function RotatorReel() {
   const [step, setStep] = useState(0);
@@ -52,19 +52,15 @@ export default function RotatorReel() {
         return (
           <div
             key={item.id}
-            className={`absolute bottom-0 left-0 flex items-center justify-center text-4xl font-bold text-white ${item.color}`}
+            className="absolute bottom-0 left-0 flex items-end justify-start"
             style={{
               transform: `translate(${x}, ${y})`,
               transition: `transform ${MOVE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
               transitionDelay: slot === 0 ? `${MOVE_MS}ms` : "0ms",
-              filter:
-                slot === 0
-                  ? "drop-shadow(0 18px 30px rgba(0,0,0,0.22))"
-                  : "none",
             }}
           >
             <ProductCard
-              className="m-5 w-[min(16vw,240px)] bg-[color-mix(in_srgb,var(--cream-white)_92%,transparent)] text-[200px] backdrop-blur-[2px]"
+              className="m-4 w-[min(18vw,250px)] border-secondary/15 bg-cream-white text-secondary shadow-[0_22px_44px_-20px_rgba(0,0,0,0.55)]"
               productID={item.product}
               category={item.category}
             />

@@ -119,7 +119,7 @@ const NavigationDropdown = ({
           closeTimerRef.current = window.setTimeout(() => {
             setHoveredMenuId((current) => (current === id ? null : current));
             closeTimerRef.current = null;
-          }, 120);
+          }, 80);
         }}
         onClick={() => {
           clearCloseTimer();
@@ -139,7 +139,7 @@ const NavigationDropdown = ({
             closeTimerRef.current = window.setTimeout(() => {
               setHoveredMenuId((current) => (current === id ? null : current));
               closeTimerRef.current = null;
-            }, 120);
+            }, 80);
           }}
         />
       </HeaderDropdownButton>
