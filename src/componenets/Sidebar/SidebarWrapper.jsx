@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 
 export default function SidebarWrapper({ children, isOpen }) {
   const dispatch = useDispatch();
-  const { present, state } = usePresence(isOpen, 600);
+  const { present, state } = usePresence(isOpen, 300);
   if (!present) return null;
 
   const handleClickOutside = (e) => {
@@ -15,7 +15,7 @@ export default function SidebarWrapper({ children, isOpen }) {
   return (
     <div
       data-state={state}
-      className="absolute grid z-50 inset-0 w-screen h-screen backdrop-blur-[10px] starting:backdrop-blur-[0px] data-[state=closed]:backdrop-blur-[0px] transition-all duration-600 ease-in-out"
+      className="absolute inset-0 z-50 grid h-screen w-screen bg-secondary/25 backdrop-blur-[8px] transition-[backdrop-filter,background-color] duration-300 ease-out starting:bg-secondary/0 starting:backdrop-blur-0 data-[state=closed]:bg-secondary/0 data-[state=closed]:backdrop-blur-0"
       onClick={handleClickOutside}
     >
       {children}

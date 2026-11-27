@@ -156,6 +156,9 @@ export default function Header({ ref: scrollContainerRef }) {
   const navigate = useNavigate();
 
   const appDarkMode = useSelector((state) => state.theme.isDark);
+  const cartCount = useSelector((state) =>
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
+  );
   const dispatch = useDispatch();
 
   function handleDropdownKeyDown(event) {
@@ -334,10 +337,15 @@ export default function Header({ ref: scrollContainerRef }) {
         <button
           type="button"
           aria-label="Open cart"
-          className={iconButtonClass}
+          className={`${iconButtonClass} relative`}
           onClick={() => dispatch(openSidebar("cart"))}
         >
           <ShoppingBag className="size-[1.05em]" strokeWidth={1.7} />
+          {cartCount > 0 ? (
+            <span className="absolute -top-[0.15em] -right-[0.1em] inline-flex min-w-[1.15em] items-center justify-center rounded-full bg-secondary px-[0.25em] py-[0.1em] text-[0.55em] font-semibold leading-none text-primary">
+              {cartCount > 99 ? "99+" : cartCount}
+            </span>
+          ) : null}
         </button>
         <button
           type="button"
