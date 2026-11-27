@@ -1,23 +1,31 @@
 import { Link } from "react-router";
 import { FaGithub, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { ArrowUp } from "lucide-react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import categories from "@/data/categories";
 
-const shopLinks = categories.map(({ label, to }) => ({
+const shopLinks = categories.slice(0, 8).map(({ label, to }) => ({
   name: label,
   to,
 }));
 
 const discoveryLinks = [
-  { name: "Best Selling", to: "/" },
-  { name: "Reviews", to: "/" },
-  { name: "Sales", to: "/" },
-  { name: "Offers", to: "/" },
+  { name: "Best Selling", to: "/products" },
+  { name: "New Arrivals", to: "/products" },
+  { name: "On Sale", to: "/products" },
+  { name: "Offers", to: "/products" },
 ];
 
 const informationLinks = [
   { name: "About", to: "/" },
-  { name: "Contact Us", to: "/" },
+  { name: "Contact Us", to: "/#contact" },
+  { name: "Shipping", to: "/" },
+  { name: "FAQs", to: "/" },
 ];
 
 const socialLinks = [
@@ -43,29 +51,25 @@ const socialLinks = [
   },
 ];
 
-function LinkSection({ title, links, twoColumns = false }) {
+function FooterLinkList({ title, links }) {
   return (
-    <section className="min-w-0 p-[2vw] lg:border-footer-foreground lg:border-r lg:last:border-r-0">
-      <h2 className="mb-[2vw] wrap-break-word text-[min(3vw,20px)] font-normal tracking-[0.12em] text-foreground-supporting">
+    <div>
+      <h3 className="mb-[16px] font-Poppins text-[12px] font-semibold tracking-[0.16em] text-primary uppercase">
         {title}
-      </h2>
-      <ul
-        className={`pl-2 min-w-0 items-start gap-[0.75vw] ${
-          twoColumns ? "grid grid-cols-2" : "flex flex-col"
-        }`}
-      >
+      </h3>
+      <ul className="flex flex-col gap-[10px]">
         {links.map(({ name, to }) => (
-          <li key={name} className="min-w-0 max-w-full">
+          <li key={name}>
             <Link
               to={to}
-              className="max-w-full wrap-break-word text-[min(3vw,16px)] underline-offset-2 hover:underline"
+              className="font-Poppins text-[14px] text-primary/65 transition-colors duration-200 hover:text-primary"
             >
               {name}
             </Link>
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
 
@@ -75,97 +79,130 @@ export default function Footer({ scrollbarProps }) {
   }
 
   return (
-    <footer className="min-w-0 border-[0.5rem_0.5rem_0_0.5rem] border-footer-foreground bg-footer-background text-footer-foreground">
-      <div className="relative flex flex-row justify-center min-w-0 border-b border-footer-foreground p-[2vw]">
-        <h2 className="max-w-full wrap-break-word text-[min(10vw,128px)] font-light leading-none">
-          <Link
-            to="/"
-            className=" h-full flex flex-row items-center justify-center font-thin font-Poppins"
-          >
-            CENTURY21.
-            <span className="text-[0.4em] translate-y-[-0.9em] translate-x-[-0.35em] font-extralight">
-              st
-            </span>
-          </Link>
-        </h2>
-        <button
-          className="group/goUpBtn flex justify-center items-center absolute right-[2vw] h-[calc(100%-4vw)] w-auto aspect-square rounded-[9999px] bg-foreground text-background transition-colors hover:bg-background hover:text-foreground"
-          onClick={() =>
-            scrollbarProps.ref.current.scrollTo({ top: 0, behavior: "smooth" })
-          }
-        >
-          <ArrowUp className="size-[8vw] stroke-[0.08vw] transition-all duration-300 group-hover/goUpBtn:-translate-y-4" />
-        </button>
-      </div>
+    <footer className="relative mt-[clamp(24px,3vw,48px)] overflow-hidden bg-secondary text-primary">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--banana-yellow)_18%,transparent),transparent_55%)]" />
 
-      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <LinkSection title="DISCOVER" links={discoveryLinks} />
-        <LinkSection title="INFORMATION" links={informationLinks} />
-        <LinkSection title="SHOP" links={shopLinks} twoColumns />
+      <div className="relative border-b border-primary/10 px-[clamp(16px,3vw,48px)] py-[clamp(28px,4vw,48px)]">
+        <div className="flex flex-col gap-[20px] lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-[520px]">
+            <p className="mb-[10px] font-Poppins text-[11px] font-medium tracking-[0.18em] text-primary/55 uppercase">
+              Newsletter
+            </p>
+            <h2 className="font-garamond text-[clamp(28px,3.4vw,42px)] leading-[1.05] tracking-[-0.03em]">
+              Stay in the loop on drops & deals
+            </h2>
+            <p className="mt-[10px] font-Poppins text-[14px] font-light leading-relaxed text-primary/60">
+              Get updates on new arrivals, limited offers, and weekly essentials.
+            </p>
+          </div>
 
-        <section className="min-w-0 5 p-[2vw]">
           <form
             aria-label="Newsletter sign-up"
-            className="flex min-w-0 flex-col gap-[1vw]"
             onSubmit={handleNewsletterSubmit}
+            className="flex w-full max-w-[480px] flex-col gap-[10px] sm:flex-row"
           >
-            <h2 className="wrap-break-word text-[min(5vw,26px)] font-normal tracking-[0.12em] text-foreground-supporting">
-              STAY IN THE LOOP
-            </h2>
-            <p className="wrap-break-word text-[min(3vw,16px)] font-light">
-              Get updates on new arrivals and offers.
-            </p>
-            <label className="min-w-0">
+            <label className="min-w-0 flex-1">
               <span className="sr-only">Email address</span>
               <input
                 autoComplete="email"
-                className="block min-w-0 w-full border border-footer-foreground bg-footer-background px-[1vw] py-[1vw] text-[min(3vw,16px)] placeholder:text-foreground-supporting"
+                className="w-full border border-primary/20 bg-primary/5 px-[14px] py-[13px] font-Poppins text-[14px] text-primary outline-none placeholder:text-primary/40 focus:border-primary/45"
                 name="email"
-                placeholder="Type your email..."
+                placeholder="Enter your email"
                 required
                 type="email"
               />
             </label>
             <button
-              className="w-full border border-footer-foreground px-[1vw] py-[1vw] text-[min(3vw,16px)] transition-colors hover:bg-foreground hover:text-background"
+              className="inline-flex items-center justify-center gap-[8px] bg-primary px-[18px] py-[13px] font-Poppins text-[12px] font-semibold tracking-[0.12em] text-secondary uppercase transition-colors duration-200 hover:bg-cream-white"
               type="submit"
             >
-              SUBSCRIBE
+              Subscribe
+              <ArrowUpRight className="size-[14px]" strokeWidth={1.7} />
             </button>
           </form>
-        </section>
+        </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-[2vw] border-t border-footer-foreground px-[1vw] py-[1vw] text-foreground-supporting sm:flex-row sm:items-center sm:justify-between">
-        <p className="min-w-0 wrap-break-word text-[min(2.5vw,16px)]">
-          © {new Date().getFullYear()} — Website made with care by{" "}
+      <div className="relative grid gap-[36px] px-[clamp(16px,3vw,48px)] py-[clamp(36px,5vw,64px)] md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_0.9fr]">
+        <div className="max-w-[360px]">
+          <Link
+            to="/"
+            className="inline-flex items-start font-Poppins text-[clamp(28px,3vw,36px)] font-light tracking-[-0.03em]"
+          >
+            CENTURY21.
+            <span className="mt-[2px] text-[0.42em] font-normal">st</span>
+          </Link>
+          <p className="mt-[14px] font-Poppins text-[14px] font-light leading-relaxed text-primary/60">
+            Everyday essentials, thoughtful gifts, and small surprises — from
+            anywhere in the world to your door.
+          </p>
+
+          <ul className="mt-[22px] flex flex-col gap-[12px] font-Poppins text-[13px] text-primary/70">
+            <li className="flex items-start gap-[10px]">
+              <MapPin className="mt-[2px] size-[15px] shrink-0 text-primary/45" strokeWidth={1.7} />
+              <span>Karachi, Pakistan</span>
+            </li>
+            <li className="flex items-center gap-[10px]">
+              <Phone className="size-[15px] shrink-0 text-primary/45" strokeWidth={1.7} />
+              <a href="tel:+923001234567" className="hover:text-primary">
+                +92 300 123 4567
+              </a>
+            </li>
+            <li className="flex items-center gap-[10px]">
+              <Mail className="size-[15px] shrink-0 text-primary/45" strokeWidth={1.7} />
+              <a href="mailto:hello@century21.st" className="hover:text-primary">
+                hello@century21.st
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <FooterLinkList title="Discover" links={discoveryLinks} />
+        <FooterLinkList title="Information" links={informationLinks} />
+        <FooterLinkList title="Shop" links={shopLinks} />
+      </div>
+
+      <div className="relative flex flex-col gap-[16px] border-t border-primary/10 px-[clamp(16px,3vw,48px)] py-[18px] sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-Poppins text-[12px] text-primary/50">
+          © {new Date().getFullYear()} Century 21st. Made with care by{" "}
           <a
             href="https://github.com/hamzazainbhatti"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2"
+            className="text-primary/75 underline underline-offset-2 hover:text-primary"
           >
             Hamza Zain Bhatti
           </a>
           .
         </p>
-        <nav
-          aria-label="Social media"
-          className="flex min-w-0 flex-wrap items-center gap-[2vw]"
-        >
-          {socialLinks.map(({ name, href, icon: Icon }) => (
-            <a
-              key={name}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={name}
-              className="min-w-0 text-[min(5vw,24px)] hover:opacity-70"
-            >
-              <Icon aria-hidden="true" />
-            </a>
-          ))}
-        </nav>
+
+        <div className="flex items-center gap-[10px]">
+          <nav aria-label="Social media" className="flex items-center gap-[8px]">
+            {socialLinks.map(({ name, href, icon: Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="inline-flex size-[36px] items-center justify-center border border-primary/15 text-primary/70 transition-colors duration-200 hover:border-primary/35 hover:bg-primary hover:text-secondary"
+              >
+                <Icon className="size-[15px]" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            aria-label="Back to top"
+            className="inline-flex size-[36px] items-center justify-center bg-primary text-secondary transition-colors duration-200 hover:bg-cream-white"
+            onClick={() =>
+              scrollbarProps.ref.current.scrollTo({ top: 0, behavior: "smooth" })
+            }
+          >
+            <ArrowUp className="size-[16px]" strokeWidth={1.8} />
+          </button>
+        </div>
       </div>
     </footer>
   );

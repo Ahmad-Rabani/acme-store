@@ -1,31 +1,31 @@
 import products from "@/data/products";
-import Card from "@/componenets/ui/Card";
 import { Link } from "react-router";
+import { twMerge } from "cn";
 
 export default function CategoriesCard({ category, className = "" }) {
   const count = products[category.id]?.length ?? 0;
 
   return (
-    <div className={`@container h-full min-w-0 ${className}`}>
+    <div className={twMerge("@container h-full min-w-0", className)}>
       <Link
         to={category.to}
-        className="group block h-full w-full min-w-0"
+        className="group flex h-full w-full min-w-0 flex-col items-center justify-between rounded-[16px] border border-secondary/8 bg-cream-white px-[14px] py-[16px] text-secondary shadow-[0_10px_30px_-24px_rgba(0,0,0,0.35)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-[2px] hover:border-secondary/20 hover:shadow-[0_18px_36px_-22px_rgba(0,0,0,0.4)]"
       >
-        <Card className="flex h-full w-full flex-col items-center justify-between border-0 p-3 hover:bg-card-background/50">
-          <p className="text-center font-semibold text-[11cqw]">
-            {category.label}
-          </p>
+        <p className="text-center font-Poppins text-[clamp(12px,11cqw,14px)] font-semibold tracking-[0.03em]">
+          {category.label}
+        </p>
 
+        <div className="my-[10px] flex size-[64px] items-center justify-center rounded-full bg-primary/25 sm:size-[72px]">
           <img
             src={category.icon}
             alt=""
-            className="min-h-0 w-full flex-1 object-contain transition-transform duration-300 group-hover:scale-110"
+            className="size-[58%] object-contain transition-transform duration-300 group-hover:scale-110"
           />
+        </div>
 
-          <p className="text-[10cqw] text-card-foreground/60">
-            {count} {count === 1 ? "item" : "items"}
-          </p>
-        </Card>
+        <p className="rounded-full bg-secondary/5 px-[10px] py-[4px] font-Poppins text-[clamp(10px,9.5cqw,12px)] text-secondary/55">
+          {count} {count === 1 ? "Product" : "Products"}
+        </p>
       </Link>
     </div>
   );

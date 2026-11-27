@@ -1,20 +1,42 @@
-import HeadphonesSection from "@/sections/CategorySections/HeadphonesSection";
-import Categories from "@/sections/Categories";
+import CategorySpotlight from "@/sections/CategorySpotlight";
 import Contact from "@/sections/Contact";
+import DeliveryPromo from "@/sections/DeliveryPromo";
+import DiscountedProducts from "@/sections/DiscountedProducts";
+import FeatureCategories from "@/sections/FeatureCategories";
 import Hero from "@/sections/Hero";
+import PopularProducts from "@/sections/PopularProducts";
+import PromoOffers from "@/sections/PromoOffers";
+import TrustStrip from "@/sections/TrustStrip";
 
 export default function Home() {
   return (
-    // PUT 115VW IN THE HEIGHT OF THE SECTION. IN SYNC WITH CategorySectionWrapper.jsx
-    <div className="grid w-full grid-rows-[auto_20vw_115vw_700px] bg-background text-foreground gap-[4vw]">
+    <div className="flex w-full flex-col bg-background text-foreground">
       <Hero />
-      <Categories />
-      <HeadphonesSection />
-      <section className="flex items-center justify-center">
-        <h1 className="w-[80vw] text-[6vw] font-light text-center">
-          More content coming soon!
-        </h1>
-      </section>
+      <TrustStrip />
+      <FeatureCategories />
+      <PromoOffers />
+      <PopularProducts />
+      <DeliveryPromo />
+      <DiscountedProducts />
+      <div className="border-y border-secondary/6 bg-[color-mix(in_srgb,var(--cream-white)_65%,var(--background))]">
+        <CategorySpotlight
+          categoryId="tools"
+          title="Household Tools"
+          description="Practical tools for everyday fixes — durable picks that earn their place in the drawer."
+        />
+      </div>
+      <CategorySpotlight
+        categoryId="fruits"
+        title="Fruits & Vegetables"
+        description="Fresh produce and pantry staples, ready for quick meals and weekly restocks."
+        limit={6}
+      />
+      <CategorySpotlight
+        categoryId="headphones"
+        title="Audio Essentials"
+        description="Studio and everyday headphones with standout sound and clean design."
+        limit={6}
+      />
       <Contact />
     </div>
   );
