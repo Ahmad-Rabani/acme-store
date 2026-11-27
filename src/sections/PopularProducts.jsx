@@ -1,5 +1,5 @@
-import { useState } from "react";
-import ProductCard from "@/componenets/ProductCards/ProductCard";
+import { useMemo, useState } from "react";
+import ProductCarousel from "@/componenets/ProductCarousel";
 import SectionHeader from "@/componenets/SectionHeader";
 import { getPopularProducts } from "@/data/homeSections";
 
@@ -19,20 +19,27 @@ export default function PopularProducts() {
   const [activeFilter, setActiveFilter] = useState("all");
   const items = getPopularProducts(12);
 
-  const visibleItems = items.filter((product) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "shirts") return wearCategories.has(product.category);
-    if (activeFilter === "fruits") return pantryCategories.has(product.category);
-    if (activeFilter === "toys") return charmCategories.has(product.category);
-    return product.category === activeFilter;
-  });
+  const visibleItems = useMemo(
+    () =>
+      items.filter((product) => {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "shirts")
+          return wearCategories.has(product.category);
+        if (activeFilter === "fruits")
+          return pantryCategories.has(product.category);
+        if (activeFilter === "toys")
+          return charmCategories.has(product.category);
+        return product.category === activeFilter;
+      }),
+    [activeFilter, items],
+  );
 
   return (
     <section className="w-full border-y border-secondary/6 bg-[color-mix(in_srgb,var(--cream-white)_70%,var(--background))] px-[clamp(16px,3vw,48px)] py-[clamp(36px,5vw,72px)]">
       <SectionHeader
         eyebrow="This week"
         title="Popular Products for Daily Shopping"
-        description="See all our popular products this week. Choose your daily needs from this list and unlock special offers with free shipping."
+        description="See all our popular products this week. Drag the row, use the arrows, or tap Add on any card."
         actionTo="/products"
         actionLabel="Shop Popular"
       />
@@ -57,15 +64,8 @@ export default function PopularProducts() {
         })}
       </div>
 
-      <div className="mt-[clamp(20px,2.5vw,32px)] grid grid-cols-2 gap-[14px] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {visibleItems.map((product) => (
-          <ProductCard
-            key={`${product.category}-${product.id}`}
-            category={product.category}
-            productID={product.id}
-            className="w-full rounded-[14px] bg-cream-white"
-          />
-        ))}
+      <div className="mt-[clamp(18px,2.2vw,28px)]">
+        <ProductCarousel items={visibleItems} />
       </div>
     </section>
   );

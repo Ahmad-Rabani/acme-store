@@ -1,4 +1,4 @@
-import ProductCard from "@/componenets/ProductCards/ProductCard";
+import ProductCarousel from "@/componenets/ProductCarousel";
 import { getDiscountedProducts } from "@/data/homeSections";
 import { Link } from "react-router";
 
@@ -16,8 +16,7 @@ export default function DiscountedProducts() {
             Latest Discounted Products
           </h2>
           <p className="mt-[10px] max-w-[46ch] font-Poppins text-[14px] font-light text-primary/65">
-            Grab special deals before they end — markdowns across wear, pantry,
-            audio, and more.
+            Drag to browse deals, or tap Add on any card to drop it in your bag.
           </p>
         </div>
         <div className="flex items-end justify-start p-[clamp(18px,2.4vw,28px)] md:justify-end">
@@ -30,16 +29,7 @@ export default function DiscountedProducts() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-[14px] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {items.map((product) => (
-          <ProductCard
-            key={`${product.category}-${product.id}`}
-            category={product.category}
-            productID={product.id}
-            className="w-full rounded-[14px] bg-cream-white"
-          />
-        ))}
-      </div>
+      <ProductCarousel items={items} />
     </section>
   );
 }
